@@ -1,0 +1,143 @@
+(() => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const slides = Array.from(document.querySelectorAll(".slide-slot"));
+  const railItems = Array.from(document.querySelectorAll(".rail-item"));
+  const railIndicator = document.getElementById("railIndicator");
+  const railRuler = document.querySelector(".rail-ruler");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const statusCurrent = document.getElementById("statusCurrent");
+  const tableGlow = document.getElementById("tableGlow");
+
+  if (!slides.length) return;
+
+  let activeIndex = 0;
+  let rafId = null;
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function updateRailIndicator(index) {
+    if (!railIndicator || !railRuler || !railItems[index]) return;
+    if (window.innerWidth <= 820) return;
+
+    const rulerRect = railRuler.getBoundingClientRect();
+    const itemRect = railItems[index].getBoundingClientRect();
+    const offset = itemRect.top - rulerRect.top + itemRect.height * 0.5 - 5;
+    railIndicator.style.transform = `translateY(${Math.max(0, offset).toFixed(1)}px)`;
+  }
+
+  function setActiveSlide(index) {
+    if (index === activeIndex && slides[index].classList.contains("is-active")) {
+      updateRailIndicator(index);
+      return;
+    }
+
+    activeIndex = index;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === index);
+    });
+
+    railItems.forEach((item, i) => {
+      const isCurrent = i === index;
+      item.classList.toggle("is-active", isCurrent);
+      if (isCurrent) {
+        item.setAttribute("aria-current", "true");
+        if (window.innerWidth <= 820) {
+          item.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      } else {
+        item.removeAttribute("aria-current");
+      }
+    });
+
+    if (statusCurrent) {
+      statusCurrent.textContent = `${pad2(index + 1)} / ${pad2(slides.length)}`;
+    }
+
+    updateRailIndicator(index);
+  }
+
+  function updateOnScroll() {
+    rafId = null;
+
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    const viewportCenter = window.innerHeight * 0.44;
+    let closestIndex = activeIndex;
+    let closestDist = Infinity;
+    const allowMotion = !prefersReducedMotion.matches && window.innerWidth > 820;
+
+    slides.forEach((slide, i) => {
+      const rect = slide.getBoundingClientRect();
+      const center = rect.top + rect.height * 0.48;
+      const dist = Math.abs(center - viewportCenter);
+
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIndex = i;
+      }
+
+      if (allowMotion) {
+        const normalized = Math.max(-1.2, Math.min(1.2, (center - viewportCenter) / window.innerHeight));
+        const depthSpeed = i % 2 === 0 ? -18 : 24;
+        const parallaxY = normalized * depthSpeed;
+        const focusScale = 1 - Math.min(0.025, Math.abs(normalized) * 0.022);
+        slide.style.setProperty("--parallax-y", `${parallaxY.toFixed(2)}px`);
+        slide.style.setProperty("--reveal-scale", focusScale.toFixed(4));
+      } else {
+        slide.style.setProperty("--parallax-y", "0px");
+        slide.style.setProperty("--reveal-scale", "1");
+      }
+    });
+
+    setActiveSlide(closestIndex);
+  }
+
+  function requestScrollUpdate() {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(updateOnScroll);
+  }
+
+  // Smooth pointer illumination across the obsidian light-table
+  if (tableGlow && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        if (prefersReducedMotion.matches) return;
+        document.body.classList.add("has-pointer");
+        tableGlow.style.setProperty("--gx", `${event.clientX}px`);
+        tableGlow.style.setProperty("--gy", `${event.clientY}px`);
+      },
+      { passive: true }
+    );
+  }
+
+  // Keyboard shortcuts 1-7 to jump directly to any slide on the light-table
+  window.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+    const num = Number(event.key);
+    if (num >= 1 && num <= slides.length) {
+      const target = slides[num - 1];
+      target.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
+      setActiveSlide(num - 1);
+    }
+  });
+
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+
+  // Initial sync once fonts and layout settle
+  updateOnScroll();
+  window.addEventListener("load", () => updateRailIndicator(activeIndex), { once: true });
+})();

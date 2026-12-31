@@ -3,65 +3,363 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio · Sergio</title>
-  <meta name="description" content="Portafolio de proyectos web desplegados.">
+  <title>SERGIO · Mesa de Luz — Archivo de Aplicaciones</title>
+  <meta name="description" content="Archivo personal y mesa de luz interactiva con las 7 aplicaciones web desplegadas de Sergio: ADVIENTO.SYS, ENCUADRE, Chiñol, Creator Hub, Musilingo, Pulso y PyLab.">
+  <meta property="og:title" content="SERGIO · Mesa de Luz">
+  <meta property="og:description" content="Archivo personal interactivo de 7 aplicaciones web en producción.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Crect x='5' y='5' width='22' height='22' rx='3' fill='%23f4f2ec'/%3E%3Crect x='9' y='10' width='14' height='12' rx='1.5' fill='%230b0d10'/%3E%3Ccircle cx='25' cy='7' r='2.5' fill='%23e63926'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/main.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <h1>Portfolio</h1>
-    <p>Proyectos web que he desplegado. <strong>11</strong> en producción.</p>
+  <a class="skip-link" href="#mesa">Saltar a la mesa de luz</a>
+
+  <!-- Optical light-table ambient grid & subtle pointer backlight -->
+  <div class="light-table-surface" aria-hidden="true">
+    <div class="light-table-grid"></div>
+    <div class="light-table-crosshairs"></div>
+    <div class="light-table-glow" id="tableGlow"></div>
+  </div>
+
+  <!-- Top calibrated bar -->
+  <header class="topbar">
+    <a class="topbar-brand" href="#slide-01" aria-label="Sergio, Mesa de Luz, volver al inicio">
+      <span class="brand-name">SERGIO</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-sub">MESA DE LUZ</span>
+    </a>
+
+    <div class="topbar-status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-current" id="statusCurrent">01 / 07</span>
+      <span class="status-sep" aria-hidden="true">·</span>
+      <span class="status-total">SERGIO · 07 APPS</span>
+    </div>
+
+    <div class="topbar-progress" aria-hidden="true">
+      <span class="topbar-progress-fill" id="scrollProgress"></span>
+    </div>
   </header>
 
-  <main>
-    <section class="grid" id="proyectos">
-      <a class="card" href="https://www.kompit.es" target="_blank" rel="noopener">
-        <h2>Kopa App</h2>
-        <span>kompit.es</span>
-      </a>
-      <a class="card" href="https://familiaexpediente.modulaweb.es" target="_blank" rel="noopener">
-        <h2>Familia Expediente</h2>
-        <span>familiaexpediente.modulaweb.es</span>
-      </a>
-      <a class="card" href="https://pylab-lac.vercel.app" target="_blank" rel="noopener">
-        <h2>PyLab</h2>
-        <span>pylab-lac.vercel.app</span>
-      </a>
-      <a class="card" href="https://www.modulaweb.es" target="_blank" rel="noopener">
-        <h2>Agency Landing</h2>
-        <span>modulaweb.es</span>
-      </a>
-      <a class="card" href="https://restaurantedafa.modulaweb.es" target="_blank" rel="noopener">
-        <h2>Restaurante Da Fa</h2>
-        <span>restaurantedafa.modulaweb.es</span>
-      </a>
-      <a class="card" href="https://nfc-resenas-three.vercel.app" target="_blank" rel="noopener">
-        <h2>NFC Reseñas</h2>
-        <span>nfc-resenas-three.vercel.app</span>
-      </a>
-      <a class="card" href="https://creator-hub-eight-gray.vercel.app" target="_blank" rel="noopener">
-        <h2>Creator Hub</h2>
-        <span>creator-hub-eight-gray.vercel.app</span>
-      </a>
-      <a class="card" href="https://jorgefernandezfotografia.modulaweb.es" target="_blank" rel="noopener">
-        <h2>Jorge Fernández Fotografía</h2>
-        <span>jorgefernandezfotografia.modulaweb.es</span>
-      </a>
-      <a class="card" href="https://ducarwash.vercel.app" target="_blank" rel="noopener">
-        <h2>Ducarwash</h2>
-        <span>ducarwash.vercel.app</span>
-      </a>
-      <a class="card" href="https://yutorisports.modulaweb.es" target="_blank" rel="noopener">
-        <h2>Yutori Sports</h2>
-        <span>yutorisports.modulaweb.es</span>
-      </a>
-      <a class="card" href="https://alexgeniusspeech.modulaweb.es" target="_blank" rel="noopener">
-        <h2>Alex Genius Speech</h2>
-        <span>alexgeniusspeech.modulaweb.es</span>
-      </a>
-    </section>
-  </main>
+  <!-- Fixed left vertical optical millimeter rail -->
+  <nav class="optical-rail" aria-label="Índice óptico de proyectos">
+    <div class="rail-ruler" aria-hidden="true">
+      <span class="rail-indicator" id="railIndicator"></span>
+    </div>
+    <ol class="rail-list">
+      <li>
+        <a class="rail-item is-active" href="#slide-01" data-index="0" aria-current="true">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">01</span>
+          <span class="rail-label">ADVIENTO</span>
+        </a>
+      </li>
+      <li>
+        <a class="rail-item" href="#slide-02" data-index="1">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">02</span>
+          <span class="rail-label">ENCUADRE</span>
+        </a>
+      </li>
+      <li>
+        <a class="rail-item" href="#slide-03" data-index="2">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">03</span>
+          <span class="rail-label">CHIÑOL</span>
+        </a>
+      </li>
+      <li>
+        <a class="rail-item" href="#slide-04" data-index="3">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">04</span>
+          <span class="rail-label">CREATOR HUB</span>
+        </a>
+      </li>
+      <li>
+        <a class="rail-item" href="#slide-05" data-index="4">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">05</span>
+          <span class="rail-label">MUSILINGO</span>
+        </a>
+      </li>
+      <li>
+        <a class="rail-item" href="#slide-06" data-index="5">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">06</span>
+          <span class="rail-label">PULSO</span>
+        </a>
+      </li>
+      <li>
+        <a class="rail-item" href="#slide-07" data-index="6">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-num">07</span>
+          <span class="rail-label">PYLAB</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
 
-  <footer>© 2026 Sergio</footer>
+  <!-- Staggered backlit light-table gallery -->
+  <main class="light-table" id="mesa" tabindex="-1">
+    <h1 class="visually-hidden">Archivo personal de Sergio — 7 aplicaciones web en producción</h1>
+
+    <section class="slides-stage" aria-label="Diapositivas de proyectos">
+      <!-- 01 · ADVIENTO.SYS -->
+      <article class="slide-slot slide-slot--left is-active" id="slide-01" data-slide-index="0">
+        <a class="slide-mount" href="https://adviento-ciberseguridad.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir ADVIENTO.SYS en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">01</span><span class="slide-dot" aria-hidden="true">·</span>ADVIENTO.SYS</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/adviento-ciberseguridad.png" alt="Vista previa de ADVIENTO.SYS: terminal CRT ámbar con 24 herramientas de ciberseguridad en Python" width="1280" height="800" decoding="async" fetchpriority="high">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">24 herramientas de ciberseguridad en Python ejecutadas en el navegador con Pyodide.</p>
+            <span class="slide-domain">adviento-ciberseguridad.vercel.app</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- 02 · ENCUADRE -->
+      <article class="slide-slot slide-slot--right" id="slide-02" data-slide-index="1">
+        <a class="slide-mount" href="https://encuadre-studio-orpin.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir ENCUADRE en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">02</span><span class="slide-dot" aria-hidden="true">·</span>ENCUADRE</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/encuadre-studio.png" alt="Vista previa de ENCUADRE: laboratorio interactivo de fotografía, triángulo de exposición y sala de montaje NLE" width="1280" height="800" decoding="async" fetchpriority="high">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">Laboratorio interactivo de fotografía, histograma RGB real y sala de montaje NLE con Web Audio.</p>
+            <span class="slide-domain">encuadre-studio-orpin.vercel.app</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- 03 · CHIÑOL -->
+      <article class="slide-slot slide-slot--left" id="slide-03" data-slide-index="2">
+        <a class="slide-mount" href="https://chi-ol.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir Chiñol en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">03</span><span class="slide-dot" aria-hidden="true">·</span>CHIÑOL</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/chi-ol.png" alt="Vista previa de Chiñol: gabinete de caracteres chinos simplificados con repaso espaciado FSRS y Groq IA" width="1280" height="800" loading="lazy" decoding="async">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">Gabinete de caracteres chinos (汉字) con repaso espaciado FSRS, trazos Hanzi Writer y Groq IA.</p>
+            <span class="slide-domain">chi-ol.vercel.app</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- 04 · CREATOR HUB -->
+      <article class="slide-slot slide-slot--right" id="slide-04" data-slide-index="3">
+        <a class="slide-mount" href="https://creator-hub-eight-gray.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir Creator Hub en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">04</span><span class="slide-dot" aria-hidden="true">·</span>CREATOR HUB</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/creator-hub.png" alt="Vista previa de Creator Hub: estudio de publicación y analítica multicuenta para YouTube, TikTok e Instagram" width="1280" height="800" loading="lazy" decoding="async">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">Estudio unificado de métricas y publicación simultánea para YouTube, TikTok e Instagram.</p>
+            <span class="slide-domain">creator-hub-eight-gray.vercel.app</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- 05 · MUSILINGO -->
+      <article class="slide-slot slide-slot--left" id="slide-05" data-slide-index="4">
+        <a class="slide-mount" href="https://musilingo.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir Musilingo en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">05</span><span class="slide-dot" aria-hidden="true">·</span>MUSILINGO</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/musilingo.png" alt="Vista previa de Musilingo: cuaderno de práctica musical con lectura por compases, partituras y teoría" width="1280" height="800" loading="lazy" decoding="async">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">Cuaderno interactivo de lectura musical por compases, partituras, dictados rítmicos y teoría.</p>
+            <span class="slide-domain">musilingo.vercel.app</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- 06 · PULSO -->
+      <article class="slide-slot slide-slot--right" id="slide-06" data-slide-index="5">
+        <a class="slide-mount" href="https://pulso-theta-three.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir Pulso en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">06</span><span class="slide-dot" aria-hidden="true">·</span>PULSO</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/pulso.png" alt="Vista previa de Pulso: aplicación PWA de salud, nutrición, hábitos y entrenamiento diario" width="1280" height="800" loading="lazy" decoding="async">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">PWA de salud, nutrición, hábitos y entrenamiento con sincronización familiar en Firebase.</p>
+            <span class="slide-domain">pulso-theta-three.vercel.app</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- 07 · PYLAB -->
+      <article class="slide-slot slide-slot--left" id="slide-07" data-slide-index="6">
+        <a class="slide-mount" href="https://pylab-lac.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir PyLab en nueva pestaña">
+          <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1 11 L 1 1 L 11 1" />
+            <path d="M 89 1 L 99 1 L 99 11" />
+            <path d="M 1 89 L 1 99 L 11 99" />
+            <path d="M 89 99 L 99 99 L 99 89" />
+          </svg>
+          <div class="slide-head">
+            <h2 class="slide-title"><span class="slide-num">07</span><span class="slide-dot" aria-hidden="true">·</span>PYLAB</h2>
+            <span class="slide-action">
+              ABRIR
+              <svg class="icon-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+              </svg>
+            </span>
+          </div>
+          <div class="slide-aperture">
+            <span class="aperture-ticks aperture-ticks--top" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--bottom" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--left" aria-hidden="true"></span>
+            <span class="aperture-ticks aperture-ticks--right" aria-hidden="true"></span>
+            <div class="aperture-window">
+              <img src="assets/previews/pylab.png" alt="Vista previa de PyLab: plataforma interactiva de ciberseguridad en Python con 15 labs AppSec y 30 retos CTF" width="1280" height="800" loading="lazy" decoding="async">
+              <span class="aperture-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="slide-foot">
+            <p class="slide-desc">Python para ciberseguridad: 197 lecciones, 15 labs AppSec vulnerables, Bandit y 30 retos CTF.</p>
+            <span class="slide-domain">pylab-lac.vercel.app</span>
+          </div>
+        </a>
+      </article>
+    </section>
+
+    <footer class="table-footer">
+      <span class="footer-mark">FIN DE BOBINA // 07 DE 07</span>
+      <div class="footer-links">
+        <a href="https://github.com/sergioylz" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a href="#slide-01">VOLVER ARRIBA ↑</a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
