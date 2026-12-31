@@ -19,7 +19,7 @@
 
   function updateRailIndicator(index) {
     if (!railIndicator || !railRuler || !railItems[index]) return;
-    if (window.innerWidth <= 820) return;
+    if (window.innerWidth <= 1024) return;
 
     const rulerRect = railRuler.getBoundingClientRect();
     const itemRect = railItems[index].getBoundingClientRect();
@@ -44,7 +44,7 @@
       item.classList.toggle("is-active", isCurrent);
       if (isCurrent) {
         item.setAttribute("aria-current", "true");
-        if (window.innerWidth <= 820) {
+        if (window.innerWidth <= 1024) {
           item.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         }
       } else {
@@ -73,7 +73,7 @@
     const viewportCenter = window.innerHeight * 0.44;
     let closestIndex = activeIndex;
     let closestDist = Infinity;
-    const allowMotion = !prefersReducedMotion.matches && window.innerWidth > 820;
+    const allowMotion = !prefersReducedMotion.matches && window.innerWidth > 1024;
 
     slides.forEach((slide, i) => {
       const rect = slide.getBoundingClientRect();
@@ -140,4 +140,86 @@
   // Initial sync once fonts and layout settle
   updateOnScroll();
   window.addEventListener("load", () => updateRailIndicator(activeIndex), { once: true });
+
+  // PWA Service Worker + native install experience
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  const installBtn = document.getElementById("installBtn");
+  const installBanner = document.getElementById("installBanner");
+  const installBannerDesc = document.getElementById("installBannerDesc");
+  const installBannerCta = document.getElementById("installBannerCta");
+  const installBannerClose = document.getElementById("installBannerClose");
+  const DISMISS_KEY = "mesa-de-luz-install-dismissed";
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+  let deferredPrompt = null;
+
+  function hideInstallUI() {
+    if (installBtn) installBtn.hidden = true;
+    if (installBanner) installBanner.hidden = true;
+  }
+
+  async function triggerInstall() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (outcome === "accepted") {
+      hideInstallUI();
+    } else if (installBanner) {
+      installBanner.hidden = true;
+    }
+  }
+
+  if (!isStandalone) {
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      if (installBtn) installBtn.hidden = false;
+      if (installBanner && !localStorage.getItem(DISMISS_KEY)) {
+        installBanner.hidden = false;
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      hideInstallUI();
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", triggerInstall);
+    }
+
+    if (installBannerCta) {
+      installBannerCta.addEventListener("click", triggerInstall);
+    }
+
+    if (installBannerClose) {
+      installBannerClose.addEventListener("click", () => {
+        if (installBanner) installBanner.hidden = true;
+        try {
+          localStorage.setItem(DISMISS_KEY, "1");
+        } catch {}
+      });
+    }
+
+    // iOS Safari has no beforeinstallprompt — show a one-time hint
+    if (isIOS && installBanner && !localStorage.getItem(DISMISS_KEY)) {
+      if (installBannerDesc) {
+        installBannerDesc.textContent = "En Safari, pulsa Compartir y «Añadir a pantalla de inicio».";
+      }
+      if (installBannerCta) {
+        installBannerCta.hidden = true;
+      }
+      installBanner.hidden = false;
+    }
+  }
 })();

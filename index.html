@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SERGIO · Mesa de Luz — Archivo de Aplicaciones</title>
   <meta name="description" content="Archivo personal y mesa de luz interactiva con las 8 aplicaciones web desplegadas de Sergio: ADVIENTO.SYS, ENCUADRE, Chiñol, Creator Hub, Musilingo, Pulso, PyLab y Tankea.">
   <meta property="og:title" content="SERGIO · Mesa de Luz">
@@ -10,7 +10,13 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta name="theme-color" content="#0b0d10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sergio">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/main.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -32,11 +38,20 @@
       <span class="brand-sub">MESA DE LUZ</span>
     </a>
 
-    <div class="topbar-status" aria-live="polite">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span class="status-current" id="statusCurrent">01 / 08</span>
-      <span class="status-sep" aria-hidden="true">·</span>
-      <span class="status-total">SERGIO · 08 APPS</span>
+    <div class="topbar-right">
+      <button class="install-btn" id="installBtn" type="button" hidden aria-label="Instalar aplicación en este dispositivo">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+          <path d="M8 2.5v7m0 0L5.2 6.8M8 9.5l2.8-2.7M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        </svg>
+        <span>INSTALAR</span>
+      </button>
+
+      <div class="topbar-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-current" id="statusCurrent">01 / 08</span>
+        <span class="status-sep" aria-hidden="true">·</span>
+        <span class="status-total">SERGIO · 08 APPS</span>
+      </div>
     </div>
 
     <div class="topbar-progress" aria-hidden="true">
@@ -403,5 +418,22 @@
       </div>
     </footer>
   </main>
+
+  <!-- Installable PWA prompt banner (shown only when installable or on iOS Safari) -->
+  <aside class="install-banner" id="installBanner" hidden aria-label="Instalar Mesa de Luz">
+    <img class="install-banner-icon" src="assets/icons/icon-192.png" alt="" width="40" height="40">
+    <div class="install-banner-copy">
+      <strong class="install-banner-title">Instalar Mesa de Luz</strong>
+      <span class="install-banner-desc" id="installBannerDesc">Ábrela a pantalla completa como app en tu móvil.</span>
+    </div>
+    <div class="install-banner-actions">
+      <button class="install-banner-cta" id="installBannerCta" type="button">Instalar</button>
+      <button class="install-banner-close" id="installBannerClose" type="button" aria-label="Cerrar aviso de instalación">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
 </body>
 </html>
