@@ -1,7 +1,7 @@
 {
   "name": "SERGIO · Mesa de Luz",
   "short_name": "Sergio",
-  "description": "Archivo personal interactivo con las 8 aplicaciones web desplegadas de Sergio.",
+  "description": "Archivo personal interactivo con las 9 aplicaciones web desplegadas de Sergio.",
   "lang": "es-ES",
   "start_url": "/?source=pwa",
   "scope": "/",

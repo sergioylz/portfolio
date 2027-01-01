@@ -1,4 +1,4 @@
-const CACHE_NAME = "mesa-de-luz-v3";
+const CACHE_NAME = "mesa-de-luz-v4";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -20,7 +20,8 @@ const PRECACHE_URLS = [
   "/assets/previews/musilingo.png",
   "/assets/previews/pulso.png",
   "/assets/previews/pylab.png",
-  "/assets/previews/tankea.png"
+  "/assets/previews/tankea.png",
+  "/assets/previews/signa-lse.png"
 ];
 
 self.addEventListener("install", (event) => {

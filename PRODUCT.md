@@ -12,7 +12,7 @@ Sergio (el propio autor y desarrollador), usando el sitio como su archivo person
 
 ## Product Purpose
 
-Reunir en una única página creativa, profesional y dinámica los 8 proyectos principales de Sergio (`adviento-ciberseguridad`, `chi-ol`, `creator-hub`, `encuadre-studio`, `musilingo`, `pulso`, `pylab` y `tankea`), ofreciendo para cada uno una tarjeta con una mini preview visual de lo que es y acceso directo a su despliegue en producción al pulsarla.
+Reunir en una única página creativa, profesional y dinámica los 9 proyectos principales de Sergio (`adviento-ciberseguridad`, `chi-ol`, `creator-hub`, `encuadre-studio`, `musilingo`, `pulso`, `pylab`, `tankea` y `signa-lse`), ofreciendo para cada uno una tarjeta con una mini preview visual de lo que es y acceso directo a su despliegue en producción al pulsarla.
 
 ## Positioning
 
@@ -26,7 +26,7 @@ Archivo personal vivo y visual de herramientas y aplicaciones propias (cibersegu
 
 ## Capabilities and Constraints
 
-- Mostrar exactamente los 8 proyectos solicitados:
+- Mostrar exactamente los 9 proyectos solicitados:
   1. `adviento-ciberseguridad` (ADVIENTO.SYS)
   2. `chi-ol` (Chiñol)
   3. `creator-hub` (Creator Hub)
@@ -35,6 +35,7 @@ Archivo personal vivo y visual de herramientas y aplicaciones propias (cibersegu
   6. `pulso` (Pulso)
   7. `pylab` (PyLab)
   8. `tankea` (Tankea)
+  9. `signa-lse` (Signa LSE)
 - Cada tarjeta debe incluir una mini preview visual fiel de lo que es el proyecto y llevar directamente a su URL desplegada al hacer clic.
 - Debe incluir animaciones cuidadas y dinámicas (incluyendo animaciones ligadas al scroll), respetando `prefers-reduced-motion`.
 - Mantener SEO básico, accesibilidad, rendimiento y código limpio en HTML/CSS/JS estático.
@@ -57,6 +58,7 @@ Archivo personal vivo y visual de herramientas y aplicaciones propias (cibersegu
   - `pulso`: PWA de salud, nutrición y entrenamiento con sincronización familiar en Firebase, importación CSV y recomendaciones con Groq IA.
   - `pylab`: Plataforma tipo Duolingo para aprender Python para ciberseguridad (197 lecciones, 15 labs AppSec, 30 CTFs, campaña Bandit y Pyodide).
   - `tankea`: Aplicación para consultar precios de gasolineras, rutas y ahorro al repostar (`https://tankea-phi.vercel.app`).
+  - `signa-lse`: Aplicación web progresiva (PWA) para aprender Lengua de Signos Española (`https://signa-lse.vercel.app`).
 - Despliegues reales en Vercel (verificados mediante CLI de Vercel).
 
 ## Product Principles
