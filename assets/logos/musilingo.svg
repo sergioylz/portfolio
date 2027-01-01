@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#1B4D45"/>
+  <g stroke="#FFFFFF" stroke-width="1" opacity="0.16">
+    <line x1="11" y1="21" x2="53" y2="21"/>
+    <line x1="11" y1="27" x2="53" y2="27"/>
+    <line x1="11" y1="33" x2="53" y2="33"/>
+    <line x1="11" y1="39" x2="53" y2="39"/>
+    <line x1="11" y1="45" x2="53" y2="45"/>
+  </g>
+  <g transform="translate(32, 39) scale(0.68)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 4 5 C -2 5, -5 -1, -2 -6 C 1 -10, 8 -9, 10 -3 C 12 4, 6 11, -2 10 C -11 9, -15 -1, -11 -11 C -7 -21, 5 -27, 7 -37 C 8 -43, 4 -47, 1 -44 C -2 -40, -1 -28, 1 -15 L 4 17 C 5 23, 1 27, -4 26 C -8 25, -9 21, -6 19 C -3 17, 0 19, -1 22"
+          stroke-width="3.6"/>
+    <circle cx="-5" cy="22.5" r="3.4" fill="#D4A64B" stroke="none"/>
+  </g>
+</svg>

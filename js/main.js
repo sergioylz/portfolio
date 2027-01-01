@@ -115,29 +115,30 @@
       }
 
       if (allowMotion) {
-        // p > 0: entering from bottom; p = 0: focal center; p < 0: exiting upward
-        const p = Math.max(-1.15, Math.min(1.15, (center - viewportCenter) / (viewportH * 0.62)));
-        const absP = Math.min(1, Math.abs(p));
+        // Wider viewport window + central focus plateau so each slide stays full & crisp longer
+        const p = Math.max(-1.15, Math.min(1.15, (center - viewportCenter) / (viewportH * 0.92)));
+        const plateau = 0.22;
+        const absP = Math.max(0, Math.min(1, (Math.abs(p) - plateau) / (1 - plateau)));
         // Smooth symmetric curve so the outgoing slide shrinks at the exact same pace the incoming one grows
         const easedAbs = absP * absP * (3 - 2 * absP);
 
         // Push slightly toward each slide's outer edge as it shrinks so facing inner corners graze without touching
         const side = i % 2 === 0 ? -1 : 1;
-        const xAmp = isCompact ? 12 : isDesktop ? 34 : 20;
+        const xAmp = isCompact ? 10 : isDesktop ? 32 : 18;
         const slideX = side * easedAbs * xAmp;
 
-        // Symmetric zoom: expands cleanly at focal center, shrinks equitably above & below
-        const maxScale = isCompact ? 1.02 : 1.05;
-        const minScale = isCompact ? 0.88 : 0.74;
+        // Symmetric zoom: holds generous focus longer, shrinks gently above & below
+        const maxScale = isCompact ? 1.015 : 1.045;
+        const minScale = isCompact ? 0.91 : 0.8;
         const scale = maxScale - easedAbs * (maxScale - minScale);
 
-        // Subtle vertical glide: pulls slightly toward center as it zooms, recedes upward as it exits
-        const yEnter = isCompact ? 22 : 36;
-        const yExit = isCompact ? -28 : -48;
+        // Subtle vertical glide
+        const yEnter = isCompact ? 18 : 30;
+        const yExit = isCompact ? -22 : -40;
         const slideY = p >= 0 ? easedAbs * yEnter : easedAbs * yExit;
 
-        // Spotlight opacity: crisp 1 at focus, softly recedes above and below
-        const minOpacity = isCompact ? 0.42 : 0.28;
+        // Higher resting opacity so previews remain clearly visible for longer as you scroll
+        const minOpacity = isCompact ? 0.68 : 0.56;
         const opacity = 1 - easedAbs * (1 - minOpacity);
 
         const zIndex = Math.round((1 - absP) * 10) + 1;
