@@ -141,6 +141,40 @@
   updateOnScroll();
   window.addEventListener("load", () => updateRailIndicator(activeIndex), { once: true });
 
+  // Theme toggle (darkroom obsidian <-> daylight studio)
+  const THEME_KEY = "mesa-de-luz-theme";
+  const themeToggle = document.getElementById("themeToggle");
+  const themeToggleLabel = document.getElementById("themeToggleLabel");
+  const themeColorMeta = document.getElementById("themeColorMeta");
+
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    document.documentElement.dataset.theme = isLight ? "light" : "dark";
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isLight ? "#ebe7de" : "#0b0d10");
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute("aria-label", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+    }
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = isLight ? "OSCURO" : "CLARO";
+    }
+  }
+
+  const initialTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(THEME_KEY, nextTheme);
+      } catch {}
+    });
+  }
+
   // PWA Service Worker + native install experience
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

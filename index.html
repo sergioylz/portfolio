@@ -9,7 +9,7 @@
   <meta property="og:description" content="Archivo personal interactivo de 8 aplicaciones web en producción.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="#0b0d10" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,6 +17,18 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("mesa-de-luz-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.dataset.theme = t;
+          var m = document.getElementById("themeColorMeta");
+          if (m && t === "light") m.setAttribute("content", "#ebe7de");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/main.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -39,6 +51,17 @@
     </a>
 
     <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false" title="Cambiar entre modo oscuro y claro">
+        <svg class="icon-sun" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M12.8 10.2A5.5 5.5 0 0 1 5.8 3.2a5.5 5.5 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="theme-toggle-label" id="themeToggleLabel">CLARO</span>
+      </button>
+
       <button class="install-btn" id="installBtn" type="button" hidden aria-label="Instalar aplicación en este dispositivo">
         <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
           <path d="M8 2.5v7m0 0L5.2 6.8M8 9.5l2.8-2.7M3 12.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
