@@ -116,36 +116,29 @@
 
       if (allowMotion) {
         // p > 0: entering from bottom; p = 0: focal center; p < 0: exiting upward
-        const p = Math.max(-1.15, Math.min(1.15, (center - viewportCenter) / (viewportH * 0.68)));
+        const p = Math.max(-1.15, Math.min(1.15, (center - viewportCenter) / (viewportH * 0.62)));
         const absP = Math.min(1, Math.abs(p));
-        const easedAbs = absP * absP * (3 - 2 * absP); // smoothstep
+        // Smooth symmetric curve so the outgoing slide shrinks at the exact same pace the incoming one grows
+        const easedAbs = absP * absP * (3 - 2 * absP);
 
-        // Diagonal side: left slides enter from left (-1), right slides enter from right (+1)
+        // Push slightly toward each slide's outer edge as it shrinks so facing inner corners graze without touching
         const side = i % 2 === 0 ? -1 : 1;
-        const xAmp = isCompact ? 16 : isDesktop ? 52 : 28;
-        const slideX = p > 0 ? side * easedAbs * xAmp : -side * easedAbs * (xAmp * 0.45);
+        const xAmp = isCompact ? 12 : isDesktop ? 34 : 20;
+        const slideX = side * easedAbs * xAmp;
 
-        // Zoom in as it reaches center, shrink & lift upward as it exits behind the next slide
-        const maxScale = isCompact ? 1.015 : 1.045;
-        const minEnterScale = isCompact ? 0.9 : 0.84;
-        const minExitScale = isCompact ? 0.88 : 0.78;
-        const scale =
-          p >= 0
-            ? maxScale - easedAbs * (maxScale - minEnterScale)
-            : maxScale - easedAbs * (maxScale - minExitScale);
+        // Symmetric zoom: expands cleanly at focal center, shrinks equitably above & below
+        const maxScale = isCompact ? 1.02 : 1.05;
+        const minScale = isCompact ? 0.88 : 0.74;
+        const scale = maxScale - easedAbs * (maxScale - minScale);
 
-        // Vertical zoom drift: rises from below, accelerates upward as it recedes
-        const yEnter = isCompact ? 26 : 44;
-        const yExit = isCompact ? -36 : -68;
+        // Subtle vertical glide: pulls slightly toward center as it zooms, recedes upward as it exits
+        const yEnter = isCompact ? 22 : 36;
+        const yExit = isCompact ? -28 : -48;
         const slideY = p >= 0 ? easedAbs * yEnter : easedAbs * yExit;
 
-        // Opacity: crisp 1 at focus, softly recedes as it leaves upward or waits below
-        const minEnterOpacity = isCompact ? 0.55 : 0.42;
-        const minExitOpacity = isCompact ? 0.32 : 0.22;
-        const opacity =
-          p >= 0
-            ? 1 - easedAbs * (1 - minEnterOpacity)
-            : 1 - easedAbs * (1 - minExitOpacity);
+        // Spotlight opacity: crisp 1 at focus, softly recedes above and below
+        const minOpacity = isCompact ? 0.42 : 0.28;
+        const opacity = 1 - easedAbs * (1 - minOpacity);
 
         const zIndex = Math.round((1 - absP) * 10) + 1;
 

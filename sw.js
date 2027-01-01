@@ -1,4 +1,4 @@
-const CACHE_NAME = "mesa-de-luz-v4";
+const CACHE_NAME = "mesa-de-luz-v5";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
