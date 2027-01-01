@@ -2,7 +2,7 @@
 
 ## Visual World
 
-**Darkroom Light-Table (Mesa de Luz)** — An obsidian calibrated optical light-table (`#0B0D10`) holding 9 backlit archival slide mounts (`#F4F2EC`), each framing a real production preview of Sergio's deployed Vercel applications with vermilion grease-pencil crop marks (`#E63926`) and a scroll-synchronized vertical optical index rail (`01`–`09`).
+**Darkroom Light-Table (Mesa de Luz)** — An obsidian calibrated optical light-table (`#0B0D10`) holding 10 backlit archival slide mounts (`#F4F2EC`), each framing a real production preview of Sergio's deployed Vercel applications with vermilion grease-pencil crop marks (`#E63926`) and a scroll-synchronized vertical optical index rail (`01`–`10`).
 
 ## Palette & Surfaces
 
@@ -38,4 +38,4 @@
 
 ## Assets & Provenance
 
-All 9 preview screenshots in `assets/previews/*.png` are real production captures from Sergio's live Vercel deployments with embedded PNG `tEXt` provenance metadata.
+All 10 preview screenshots in `assets/previews/*.png` are real production captures from Sergio's live Vercel deployments with embedded PNG `tEXt` provenance metadata.
