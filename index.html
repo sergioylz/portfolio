@@ -44,7 +44,7 @@
 
   <!-- Top calibrated bar -->
   <header class="topbar">
-    <a class="topbar-brand" href="#slide-01" aria-label="Sergio, Mesa de Luz, volver al inicio">
+    <a class="topbar-brand" href="#inicio" aria-label="Sergio, Mesa de Luz, volver al inicio">
       <span class="brand-name">SERGIO</span>
       <span class="brand-sep" aria-hidden="true">·</span>
       <span class="brand-sub">MESA DE LUZ</span>
@@ -149,7 +149,26 @@
 
   <!-- Staggered backlit light-table gallery -->
   <main class="light-table" id="mesa" tabindex="-1">
-    <h1 class="visually-hidden">Archivo personal de Sergio — 8 aplicaciones web en producción</h1>
+    <header class="intro-hero" id="inicio">
+      <div class="intro-hero-inner" id="heroInner">
+        <h1 class="intro-title">
+          Hola, soy <span class="intro-accent">Sergio</span>,<br>
+          bienvenido a mi portfolio.
+        </h1>
+        <p class="intro-subtitle">
+          Mi mesa de luz personal con 8 aplicaciones web en producción. Pulsa en cualquier diapositiva para abrirla en vivo.
+        </p>
+        <div class="intro-actions">
+          <a class="intro-cta" href="#slide-01">
+            <span>EXPLORAR PROYECTOS</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M8 3v10m0 0l-4-4m4 4l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            </svg>
+          </a>
+          <span class="intro-hint" aria-hidden="true">01 — 08 · SCROLL</span>
+        </div>
+      </div>
+    </header>
 
     <section class="slides-stage" aria-label="Diapositivas de proyectos">
       <!-- 01 · ADVIENTO.SYS -->
@@ -437,7 +456,7 @@
       <span class="footer-mark">FIN DE BOBINA // 08 DE 08</span>
       <div class="footer-links">
         <a href="https://github.com/sergioylz" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        <a href="#slide-01">VOLVER ARRIBA ↑</a>
+        <a href="#inicio">VOLVER ARRIBA ↑</a>
       </div>
     </footer>
   </main>

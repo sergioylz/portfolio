@@ -2,6 +2,9 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const slides = Array.from(document.querySelectorAll(".slide-slot"));
   const railItems = Array.from(document.querySelectorAll(".rail-item"));
+  const opticalRail = document.querySelector(".optical-rail");
+  const heroSection = document.getElementById("inicio");
+  const heroInner = document.getElementById("heroInner");
   const railIndicator = document.getElementById("railIndicator");
   const railRuler = document.querySelector(".rail-ruler");
   const scrollProgress = document.getElementById("scrollProgress");
@@ -70,14 +73,40 @@
       scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
     }
 
-    const viewportCenter = window.innerHeight * 0.44;
+    const viewportH = window.innerHeight;
+    const viewportCenter = viewportH * 0.48;
+    const isDesktop = window.innerWidth > 1024;
+    const isCompact = window.innerWidth <= 640;
+    const allowMotion = !prefersReducedMotion.matches;
+
+    // Hero scroll-out zoom & lift
+    if (heroSection && heroInner) {
+      const heroRect = heroSection.getBoundingClientRect();
+      const heroProgress = Math.min(1, Math.max(0, -heroRect.top / Math.max(1, heroRect.height * 0.85)));
+      if (allowMotion) {
+        const heroScale = 1 - heroProgress * 0.09;
+        const heroY = -heroProgress * 56;
+        const heroOpacity = 1 - heroProgress * 0.9;
+        heroInner.style.setProperty("--hero-scale", heroScale.toFixed(4));
+        heroInner.style.setProperty("--hero-y", `${heroY.toFixed(2)}px`);
+        heroInner.style.setProperty("--hero-opacity", heroOpacity.toFixed(4));
+      } else {
+        heroInner.style.setProperty("--hero-scale", "1");
+        heroInner.style.setProperty("--hero-y", "0px");
+        heroInner.style.setProperty("--hero-opacity", "1");
+      }
+
+      if (opticalRail) {
+        opticalRail.classList.toggle("is-quiet", isDesktop && heroProgress < 0.45);
+      }
+    }
+
     let closestIndex = activeIndex;
     let closestDist = Infinity;
-    const allowMotion = !prefersReducedMotion.matches && window.innerWidth > 1024;
 
     slides.forEach((slide, i) => {
       const rect = slide.getBoundingClientRect();
-      const center = rect.top + rect.height * 0.48;
+      const center = rect.top + rect.height * 0.46;
       const dist = Math.abs(center - viewportCenter);
 
       if (dist < closestDist) {
@@ -86,15 +115,51 @@
       }
 
       if (allowMotion) {
-        const normalized = Math.max(-1.2, Math.min(1.2, (center - viewportCenter) / window.innerHeight));
-        const depthSpeed = i % 2 === 0 ? -18 : 24;
-        const parallaxY = normalized * depthSpeed;
-        const focusScale = 1 - Math.min(0.025, Math.abs(normalized) * 0.022);
-        slide.style.setProperty("--parallax-y", `${parallaxY.toFixed(2)}px`);
-        slide.style.setProperty("--reveal-scale", focusScale.toFixed(4));
+        // p > 0: entering from bottom; p = 0: focal center; p < 0: exiting upward
+        const p = Math.max(-1.15, Math.min(1.15, (center - viewportCenter) / (viewportH * 0.68)));
+        const absP = Math.min(1, Math.abs(p));
+        const easedAbs = absP * absP * (3 - 2 * absP); // smoothstep
+
+        // Diagonal side: left slides enter from left (-1), right slides enter from right (+1)
+        const side = i % 2 === 0 ? -1 : 1;
+        const xAmp = isCompact ? 16 : isDesktop ? 52 : 28;
+        const slideX = p > 0 ? side * easedAbs * xAmp : -side * easedAbs * (xAmp * 0.45);
+
+        // Zoom in as it reaches center, shrink & lift upward as it exits behind the next slide
+        const maxScale = isCompact ? 1.015 : 1.045;
+        const minEnterScale = isCompact ? 0.9 : 0.84;
+        const minExitScale = isCompact ? 0.88 : 0.78;
+        const scale =
+          p >= 0
+            ? maxScale - easedAbs * (maxScale - minEnterScale)
+            : maxScale - easedAbs * (maxScale - minExitScale);
+
+        // Vertical zoom drift: rises from below, accelerates upward as it recedes
+        const yEnter = isCompact ? 26 : 44;
+        const yExit = isCompact ? -36 : -68;
+        const slideY = p >= 0 ? easedAbs * yEnter : easedAbs * yExit;
+
+        // Opacity: crisp 1 at focus, softly recedes as it leaves upward or waits below
+        const minEnterOpacity = isCompact ? 0.55 : 0.42;
+        const minExitOpacity = isCompact ? 0.32 : 0.22;
+        const opacity =
+          p >= 0
+            ? 1 - easedAbs * (1 - minEnterOpacity)
+            : 1 - easedAbs * (1 - minExitOpacity);
+
+        const zIndex = Math.round((1 - absP) * 10) + 1;
+
+        slide.style.setProperty("--slide-x", `${slideX.toFixed(2)}px`);
+        slide.style.setProperty("--slide-y", `${slideY.toFixed(2)}px`);
+        slide.style.setProperty("--slide-scale", scale.toFixed(4));
+        slide.style.setProperty("--slide-opacity", opacity.toFixed(4));
+        slide.style.setProperty("--slide-z", String(zIndex));
       } else {
-        slide.style.setProperty("--parallax-y", "0px");
-        slide.style.setProperty("--reveal-scale", "1");
+        slide.style.setProperty("--slide-x", "0px");
+        slide.style.setProperty("--slide-y", "0px");
+        slide.style.setProperty("--slide-scale", "1");
+        slide.style.setProperty("--slide-opacity", "1");
+        slide.style.setProperty("--slide-z", "1");
       }
     });
 
